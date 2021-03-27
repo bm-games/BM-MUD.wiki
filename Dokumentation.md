@@ -1,2 +1,2 @@
 # **Dokumentation Richtlinien**
-**## Warum ein Dokumentationskonzept?**
+## Warum ein Dokumentationskonzept?
