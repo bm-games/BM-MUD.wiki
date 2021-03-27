@@ -1,1 +1,2 @@
-Heyho
+# **Dokumentation Richtlinien**
+**## Warum ein Dokumentationskonzept?**
