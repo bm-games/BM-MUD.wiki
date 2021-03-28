@@ -1,3 +1,5 @@
 # BM-Games Wiki
 
 [Startseite](https://github.com/bm-games/BM-MUD/wiki/Startseite)
+[Dokumentationskonzept](https://github.com/bm-games/BM-MUD/wiki/Startseite)
+
