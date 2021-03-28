@@ -1,5 +1,5 @@
 # **Dokumentation Richtlinien**
-## Warum ein Dokumentationskonzept?
+## Wofür ein Dokumentationskonzept?
 Oft tritt das Thema "Dokumentation" in den Hintergrund, während in vielen Bereichen des Projektmanagements eine ausführliche Planung erfolgt. Ein Dokumentationskonzept wird häufig komplett vergessen.
 
 Man sollte sich direkt von Anfang des Projektes (Planungsphase) an Gedanken zu der Dokumentationsstrategie machen. Ziel des Dokumentationskonzeptes ist es den Informationsfluss zwischen den Projektmitgliedern durch schnellen Zugriff auf relevante Dokumente bzw. Informationen zu ermöglichen. Durch bestimmte Regeln wird das Ablegen und die Struktur der Dokumente vereinheitlicht, um so einen schnelleren Zugriff zu ermöglichen.
