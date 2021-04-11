@@ -1,9 +1,17 @@
 # 1.Zielbestimmung
+Das Ziel ist es, einen Multi-User-Dungeon-Server (MUD-Server) zu erstellen. Dieser soll aus einem
+Konfigurator für Dungeons sowie den dazugehörigen Spielen bestehen.
+Die Akteure, der MUD-Spieler und der MUD-Master, können auf unterschiedlicher Weise mit dem
+Spiel interagieren. Der MUD-Master kann Spiele anlegen und konfigurieren, der MUD-Spieler kann
+diesen Spielen beitreten und spielen.
 
 # 2.Produkteinsatz
+Der Kunde ist durch das Produkt in der Lage, einen MUD-Server zu betreiben.
+Das Produkt wird seinen Einsatz in einem gewöhnlichen Internetbrowser finden. Zielgruppe sind
+Begeisterte und Fans von textbasierten Rollenspielen und Multi-User-Dungeons.
 
 # 3.Produktübersicht
-
+![Produktübersicht](http://i.clutchorkick.de/ad03db17828b598168e9eddcc6058f43.png)
 # 4.Produktfunktionen
 ## 4.1 Muss-Funktionen
 ### /LF10/ Geschäftsprozess: : Registrieren
@@ -80,7 +88,7 @@ Beschreibung: Ein Spieler hat die Möglichkeit sich mit einem anderen Spieler in
 ### /LF150/ Geschäftsprozess: Öffentlich chatten
 Akteur: MUD-Spieler\
 Beschreibung: In einem öffentlichen Chat können sich die Spieler jederzeit austauschen und
- Nachrichten schreiben.\
+ Nachrichten schreiben.
 
 ## 4.2 Kann-Funktionen
 ### /LF160/ Geschäftsprozess: Eigene Rätsel / Quests erstellen
@@ -98,11 +106,22 @@ Beschreibung: Durch erfüllen von Rätseln bekommt der Spieler Erfahrungspunkte.
  gewissen Stufen an Punkten erhält der Spieler einen Levelaufstieg.\
 ### /LF190/ Geschäftsprozess: Eigene Objekte erstellen
 Akteur: MUD-Master\
-Beschreibung: Der MUD-Master kann eigene Objekte erstellen und diese im Spiel platzieren.\
+Beschreibung: Der MUD-Master kann eigene Objekte erstellen und diese im Spiel platzieren.
 # 5.Produktdaten
+**/LD10/** Accountdaten (Benutzername bzw. E-Mail-Adresse, Passwort)\
+**/LD20/** Spielerdaten (Charaktere, MUDs in denen der Spieler aktiv ist)\
+**/LD30/** Chatdaten (Nachrichten die gesendet wurden)
 
 # 6.Produktleistungen
-
+**/LL10/** Die Funktionen /LF50/ und /LF60/ sollen benutzerfreundlich gestaltet sein. Das bedeutet,
+ dass die Konfiguration nicht nur textbasiert ist (durch eingeben von Befehlen), sondern auch
+ durch UI-Elemente wie z.B. einer Checkbox dem Akteur die Möglichkeit bietet, schnell und
+ unkompliziert einen Dungeon zu konfigurieren.\
+**/LL20/** Alle Reaktionszeiten auf Benutzeraktionen müssen unter 3 Sekunden liegen (außer
+ Funktionen /LF20/ und /LF40/).
 # 7.Qualitätsanforderungen
+![Qualitätsanforderungen](http://i.clutchorkick.de/1f24ee62b0fcf4fb51f642daaabd91c4.png)
+
 
 # 8.Ergänzungen
+-
