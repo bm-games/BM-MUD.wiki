@@ -1,5 +1,5 @@
 # BM-Games Wiki
-
+![](https://bm-games.net/assets/img/Logos/BM-Logo.webp)
 
 ### Allgemeine Projektinformationen
 * [Startseite](https://github.com/bm-games/BM-MUD/wiki)
