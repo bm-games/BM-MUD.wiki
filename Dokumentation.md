@@ -7,10 +7,9 @@ Man sollte sich direkt von Anfang des Projektes (Planungsphase) an Gedanken zu d
 ## Qualitätsstandards
 Für die verschiedenen Programmiersprachen und Auszeichnungssprachen in unserem Projekt verwenden wir folgende Coding-/Style Conventions:
 * Kotlin : https://kotlinlang.org/docs/coding-conventions.html
-* Java: https://www.oracle.com/technetwork/java/codeconventions-150003.pdf
-* JavaScript: https://www.w3schools.com/js/js_conventions.asp
+* Angular: https://angular.io/guide/styleguide
 * CSS: https://docs.ckan.org/en/ckan-2.7.3/contributing/css.html
-* HTML: https://www.w3schools.com/html/html5_syntax.asp 
+* SQL: https://www.sqlstyle.guide/de/ https://www.postgresql.org/docs/9.1/index.html
 
 ## Vorgehensweise
 
