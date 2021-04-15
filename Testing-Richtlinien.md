@@ -5,7 +5,7 @@ Auch dient die aus der Vorlesung bekannte Testhierarchie zur groben Orientierung
 ![Quelle: <https://convincingbits.files.wordpress.com/2019/11/test_pyramid.png?w=300&h=265>](https://convincingbits.files.wordpress.com/2019/11/test_pyramid.png?w=300&h=265)
 
 
-## Unit Tests
+### Unit Tests
 Jeder Entwickler sollte zu seinem Code Unit Tests schreiben, wobei die Methodik (Test first od. Test last) ihm selbst überlassen ist. Jedoch sind die Kriterien der [Abnahme](#abnahme) einzuhalten.
 Unit Tests werden mit dem unter dem Abschnitt [Technisches](#technisches) genannten Framework geschrieben, wobei der angegebene Stil eingehalten werden *sollte*. 
 Dabei wird zuerst der Name des Tests als alleinständig gut verständlicher String auf Englisch angegeben und danach die eigentliche Testmethode definiert. 
@@ -15,11 +15,11 @@ Wo möglich ist hier auch [Data Driven Testing](https://kotest.io/docs/framework
 Für Angular ist das standardmäßige enthaltene Testframework zu benutzen.
 
 
-## Integrationstests
+### Integrationstests
 Bei der Integration von einzelnen Modulen sollte die erfolgreiche Zusammenarbeit derselben getestet werden. Verantwortlich dafür sind die integrierenden Entwickler, die aber auch von den Entwicklern der einzelnen Untermodule unterstützt werden sollten. Für Tests des Servers "von außen" steht die [Ktor-Integration](https://kotest.io/docs/extensions/ktor.html) von Kotest zur Verfügung, die das Simulieren von Client-Anfragen erlaubt.
 
 
-## UI-/ Systemtests
+### UI-/ Systemtests
 Hier wird meist aus der Perspektive des Endnutzers getestet, d. h. der Test simuliert diesen und interagiert so mit dem System.
 Es sind die einzelnen vereinbarten Anforderungen zu testen, wobei diese im Test aus User-Sicht durchgegangen werden. 
 Angular bietet für UI-Tests ein eigenes E2E-Testtool an, das zu benutzen ist.
