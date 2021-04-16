@@ -7,7 +7,7 @@
 * [Dokumentationskonzept](https://github.com/bm-games/BM-MUD/wiki/Dokumentation)
 * [Testing Richtlinien](https://github.com/bm-games/BM-MUD/wiki/Testing-Richtlinien)
 * [Lastenheft](https://github.com/bm-games/BM-MUD/wiki/Lastenheft)
-* [Pflichtenheft /tbd](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft)
+* [Pflichtenheft](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft)
 
 
 
