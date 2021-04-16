@@ -36,30 +36,30 @@ diesen Spielen beitreten und spielen.
 
 ### 1.1 Musskriterien
 
-- Registrierung und Anmeldung am Server mit Usernamen, E-Mail und einem Passwort
-- Verifizierung der E-Mail-Adresse des Users
-- Konfigurieren eines MUDs durch den MUD-Master
-    o Erstellen von einem Raumsystem
-    o Konfigurationsmöglichkeiten für die Charaktere im MUD bereitstellen
-    o Eigene Funktionen
-- MUD ist auch nachdem das Spiel gestartet wurde, konfigurierbar und erweiterbar, damit der
+*Registrierung und Anmeldung am Server mit Usernamen, E-Mail und einem Passwort
+*Verifizierung der E-Mail-Adresse des Users
+* Konfigurieren eines MUDs durch den MUD-Master
+  * Erstellen von einem Raumsystem
+  * Konfigurationsmöglichkeiten für die Charaktere im MUD bereitstellen
+  * Eigene Funktionen
+* MUD ist auch nachdem das Spiel gestartet wurde, konfigurierbar und erweiterbar, damit der
     MUD-Master das Spielgeschehen beeinflussen kann
-- MUD-Spieler kann einem MUD beitreten und spielen, sofern er die Berechtigung dafür hat
+* MUD-Spieler kann einem MUD beitreten und spielen, sofern er die Berechtigung dafür hat
     (durch Beitrittsanfrage des MUD-Spielers und Annahme dieser vom MUD-Master oder durch
     Spieleinladung vom MUD-Master)
-- Jeder User kann zu einem MUD-Master oder MUD-Spieler werden
-- Konfiguration eines Charakters durch den MUD-Spieler unter den Vorgaben des jeweiligen
+* Jeder User kann zu einem MUD-Master oder MUD-Spieler werden
+* Konfiguration eines Charakters durch den MUD-Spieler unter den Vorgaben des jeweiligen
     MUDs
-- MUD-Spieler kann sich in der Spielumgebung bewegen, sich umschauen und mit Objekten
+* MUD-Spieler kann sich in der Spielumgebung bewegen, sich umschauen und mit Objekten
     interagieren
        o Durch gewisse Aktionen kann der Charakter an Lebenspunkten (LP) gewinnen oder
           verlieren. Sind keine LP mehr vorhanden, stirbt der Charakter.
-- Austausch zwischen den Benutzern
-    o Öffentlicher Chat (MUD-Spieler im selben Raum können miteinander
+* Austausch zwischen den Benutzern
+  * Öffentlicher Chat (MUD-Spieler im selben Raum können miteinander
        kommunizieren)
-    o Privater Chat (Flüsterfunktion; MUD-Spieler können einen anderen MUD-Spieler
+  * Privater Chat (Flüsterfunktion; MUD-Spieler können einen anderen MUD-Spieler
        privat anschreiben, sofern sie sich im selben Raum des MUDs befinden)
-    o Der MUD-Master kann jederzeit zu allen MUD-Spielern sprechen, jeder MUD-Spieler
+  * Der MUD-Master kann jederzeit zu allen MUD-Spielern sprechen, jeder MUD-Spieler
        kann zu jeder Zeit den MUD-Master ansprechen
 
 ### 1.2 Wunschkriterien
@@ -81,29 +81,30 @@ Das Produkt dient zur Unterhaltung des Endanwenders und findet seinen Einsatz in
 gewöhnlichen Internetbrowser. Durch unterschiedliche Konfigurationsmöglichkeiten sollen den
 Spielern so viele Freiheiten wie möglich gelassen werden.
 
-### 1.1 Anwendungsbereiche
+### 2.1 Anwendungsbereiche
 
 - Konfigurierbares Browserspiel
 - Unterhaltung
 
-### 1.2 Zielgruppen
+### 2.2 Zielgruppen
 
 - Begeisterte und Fans von textbasierten Rollenspielen und MUDs
 - Personen ab 1 6 Jahren
 
-### 1.3 Betriebsbedingungen
+### 2.3 Betriebsbedingungen
 
 - Für den Endanwender:
-    o Es wird ein Internetbrowser benötigt
+  * Es wird ein Internetbrowser benötigt
        ▪ Dabei werden gängige Internetbrowser unterstützt (Google Chrome, Firefox,
           Edge, Safari)
-    o Überall spielbar, sofern eine Internetverbindung besteht
+  * Überall spielbar, sofern eine Internetverbindung besteht
 - Für den Kunden:
-    o Siehe _10.2 Software (Technische Produktumgebung, Anforderungen an den Server)_
-       sowie _10.2 Hardware (Technische Produktumgebung, Server)_
+  * Siehe _10.2 Software (Technische Produktumgebung, Anforderungen an den Server)_
+    sowie _10.2 Hardware (Technische Produktumgebung, Server)_
 
 ## 3. Produktübersicht
 
+![](http://i.clutchorkick.de/1a566aed8b4915e1b0e3a84417de3055.png)
 ```
 Abb. 1 Produktübersicht Umweltdiagramm
 ```
@@ -161,7 +162,7 @@ Verbindungen gelangt ein Charakter in den jeweiligen anderen Raum.
 Außerdem hat er die Möglichkeit die Räume mit Objekten und NPCs zu befüllen.
 Entsprechend der Verbindungen der Räume und den darin enthaltenen Objekten, verändert
 sich das Spielgeschehen und die Schwierigkeit des Spiels. Während des Spiels kann der MUD-
-Master die im Raum platzierten Objekte ändern (siehe /F 10 0/ Spielgeschehen beeinflussen)
+Master die im Raum platzierten Objekte ändern (siehe /F100/ Spielgeschehen beeinflussen)
 und das Raumsystem bearbeiten (siehe /F60/).
 
 
@@ -176,9 +177,9 @@ gelöscht werden können, in denen sich keine Charaktere befinden. Der MUD-Maste
 also alle sich in diesem Raum befindlichen Charaktere in einen anderen Raum bewegen
 (siehe /F100/ Spielgeschehen beeinflussen) und kann den Raum anschließend löschen.
 Des Weiteren hat er die Möglichkeit die in einem Raum enthaltenen Objekte zu ändern (siehe
-ebenfalls /F 10 0/).
+ebenfalls /F100/).
 
-**/F 7 0/ Geschäftsprozess:** Konfigurationsmöglichkeiten für Charakter bereitstellen
+**/F70/ Geschäftsprozess:** Konfigurationsmöglichkeiten für Charakter bereitstellen
 
 **Akteur:** MUD-Master
 
@@ -187,7 +188,7 @@ die verfügbaren Klassen und Rassen an Charakteren zu definieren, welche dem MUD
 bei der späteren Charakterkonfiguration zur Verfügung stehen.
 Des Weiteren legt der MUD-Master das Startequipment für die Charaktere fest.
 
-**/F 8 0/ Geschäftsprozess:** Objekte konfigurieren
+**/F80/ Geschäftsprozess:** Objekte konfigurieren
 
 **Akteur:** MUD-Master
 
@@ -202,7 +203,7 @@ Gegenständen und normalen Gegenständen unterschieden. Aufgehobene Objekte werd
 Inventar gespeichert.
 
 
-**/F 9 0/ Geschäftsprozess:** Eigene Funktionen konfigurieren
+**/F90/ Geschäftsprozess:** Eigene Funktionen konfigurieren
 
 **Akteur:** MUD-Master
 
@@ -216,12 +217,12 @@ Die Funktionalitäten der standardmäßigen Funktionen können nicht geändert w
 können lediglich umbenannt werden.
 Zu den standardmäßigen Funktionen zählen:
 
-- /F1 5 0/ mit Objekt interagieren
-- /F1 6 0/ Inventar ansehen und bearbeiten
-- /F1 7 0/ In Spielumgebung bewegen
-- /F1 8 0/ Umgebung untersuchen
+- /F150/ mit Objekt interagieren
+- /F160/ Inventar ansehen und bearbeiten
+- /F170/ In Spielumgebung bewegen
+- /F180/ Umgebung untersuchen
 
-**/F 10 0/ Geschäftsprozess:** Spielgeschehen beeinflussen
+**/F100/ Geschäftsprozess:** Spielgeschehen beeinflussen
 
 **Akteur:** MUD-Master
 
@@ -233,7 +234,7 @@ Möglichkeit Charaktere in einen anderen Raum zu teleportieren. Die MUD-Spieler 
 entsprechend benachrichtigt, sollte der MUD-Master sie teleportiert haben. So kann der
 MUD-Master zu jeder Zeit des Spiels das Schwierigkeitsgrad erhöhen oder erniedrigen.
 
-**/F 110 / Geschäftsprozess:** MUD-Spiel beitreten
+**/F110/ Geschäftsprozess:** MUD-Spiel beitreten
 
 **Akteur:** MUD-Spieler, MUD-Master des jeweiligen MUDs
 
@@ -263,7 +264,7 @@ MUD-Spieler erhält eine Benachrichtigung und automatisch die Berechtigung zum B
 MUD. Solange der MUD-Spieler dem MUD noch nicht beigetreten ist, kann der MUD-Master
 die Einladung zurückziehen.
 
-**/F 130 / Geschäftsprozess:** Charakter auswählen
+**/F130/ Geschäftsprozess:** Charakter auswählen
 
 **Akteur:** MUD-Spieler
 
@@ -272,7 +273,7 @@ mit dem er dem Spiel beitritt. Ist er dem MUD neu beigetreten, muss er sich eine
 Charakter für den MUD konfigurieren (siehe /F140/). Anschließend landet er im Startraum
 oder setzt das Spiel an der zuletzt verlassenen Stelle fort.
 
-**/F 140 / Geschäftsprozess:** Charaktere konfigurieren und bearbeiten
+**/F140/ Geschäftsprozess:** Charaktere konfigurieren und bearbeiten
 
 **Akteur:** MUD-Spieler
 
@@ -284,7 +285,7 @@ hat er die Möglichkeit seinen Charakter zu bearbeiten. Sobald der MUD-Spieler a
 MUD aktiv war und z.B. Objekte in sein Inventar aufgenommen hat, ist diese
 Charakterbearbeitung nicht mehr möglich.
 
-**/F1 50 / Geschäftsprozess:** Mit Objekten interagieren
+**/F150/ Geschäftsprozess:** Mit Objekten interagieren
 
 **Akteur:** MUD-Spieler
 
@@ -294,7 +295,7 @@ Master so konfiguriert), entscheidet ein Würfel über den weiteren Vorgang.
 Bei konsumierbaren Objekten bzw. Gegenständen können die Lebenspunkte (LP) des
 Charakters steigen oder sinken.
 
-**/F1 6 0/ Geschäftsprozess:** Inventar ansehen und bearbeiten
+**/F160/ Geschäftsprozess:** Inventar ansehen und bearbeiten
 
 **Akteur:** MUD-Spieler
 
@@ -307,7 +308,7 @@ ausrüstbaren Gegenstände wie z.B. Kleidungsstücke oder Waffen. Die Objekte, w
 dem Inventar entfernt werden, verbleiben im Raum im dem sich der Charakter befindet.
 
 
-**/F1 7 0/ Geschäftsprozess:** In Spielumgebung bewegen
+**/F170/ Geschäftsprozess:** In Spielumgebung bewegen
 
 **Akteur:** MUD-Spieler
 
@@ -318,7 +319,7 @@ Himmelsrichtungen zu bewegen. Über eine Karte, welche auf der gleichen Seite wi
 Eingabekonsole angezeigt wird, kann der Spieler einsehen, in welchem Raum er sich
 befindet, wo er schon war und welche Räume bislang noch unerkundet sind.
 
-**/F1 8 0/ Geschäftsprozess:** Umgebung untersuchen
+**/F180/ Geschäftsprozess:** Umgebung untersuchen
 
 **Akteur:** MUD-Spieler
 
@@ -327,7 +328,7 @@ befindet, wo er schon war und welche Räume bislang noch unerkundet sind.
 beinhalten im Raum enthaltene Objekte, NPCs, andere Charaktere oder Türen zu anderen
 Räumen.
 
-**/F1 9 0/ Geschäftsprozess:** Privat chatten
+**/F190/ Geschäftsprozess:** Privat chatten
 
 **Akteur:** MUD-Spieler, MUD-Master
 
@@ -337,21 +338,21 @@ die beiden an der Kommunikation beteiligten Spieler zu sehen. Bedingung für den
 Nachrichtenaustausch ist, dass sich beide Spieler im selben Raum befinden. Der MUD-
 Master kann alle Spieler jederzeit privat anschreiben.
 
-**/F 20 0/ Geschäftsprozess:** Öffentlich chatten
+**/F200/ Geschäftsprozess:** Öffentlich chatten
 
 **Akteur:** MUD-Spieler, MUD-Master
 
 **Beschreibung:** In einem öffentlichen Chat können sich die Spieler jederzeit austauschen und
 Nachrichten schreiben.
 
-**/F 21 0/ Geschäftsprozess:** MUD löschen
+**/F210/ Geschäftsprozess:** MUD löschen
 
 **Akteur:** MUD-Master
 
 **Beschreibung:** Der MUD-Master ist in der Lage, dass von ihm erstellte Spiel zu löschen.
 Dabei werden alle mit dem MUD zusammenhängenden Daten gelöscht.
 
-**/F 22 0/ Geschäftsprozess:** Charakter stirbt
+**/F220/ Geschäftsprozess:** Charakter stirbt
 
 **Akteur:** MUD-Spieler
 
@@ -362,14 +363,14 @@ vorhanden, ist der Charakter gestorben und er beginnt wieder am Anfang.
 
 ### 4.2 Kann-Funktionen
 
-**/F 23 0/ Geschäftsprozess:** Eigene Rätsel / Quests erstellen
+**/F230/ Geschäftsprozess:** Eigene Rätsel / Quests erstellen
 
 **Akteur:** MUD-Master
 
 **Beschreibung:** Der MUD-Master hat die Möglichkeit eigene Rätsel zu erstellen und für diese
 jeweils Schwierigkeitsstufen einzustellen.
 
-**/F 24 0/ Geschäftsprozess:** Level aufsteigen
+**/F240/ Geschäftsprozess:** Level aufsteigen
 
 **Akteur:** MUD-Spieler
 
@@ -377,7 +378,7 @@ jeweils Schwierigkeitsstufen einzustellen.
 gewissen Stufen an Punkten erhält der Spieler einen Levelaufstieg. So können die User mehr
 an das Spiel gebunden werden, da sie sich untereinander vergleichen können.
 
-**/F 250 / Geschäftsprozess:** MUDs kopieren / duplizieren
+**/F250 / Geschäftsprozess:** MUDs kopieren / duplizieren
 
 **Akteur:** MUD-Master
 
@@ -386,7 +387,7 @@ Konfigurationseinstellungen nach seinem Belieben abändern. So kann man Zeit bei
 Konfiguration sparen und einen seiner „Lieblings-Dungeons“ zu seiner eigenen Version
 umwandeln.
 
-**/F2 6 0/ Geschäftsprozess:** MUD-Spieler aus dem Spiel werfen
+**/F260/ Geschäftsprozess:** MUD-Spieler aus dem Spiel werfen
 
 **Akteur:** MUD-Master, MUD-Spieler
 
@@ -444,43 +445,11 @@ gestaltet sein. Das bedeutet, dass die Konfiguration nicht nur textbasiert ist (
 von Befehlen), sondern auch durch UI-Elemente wie z.B. einer Checkbox dem Akteur die
 Möglichkeit bietet, schnell und unkompliziert einen Dungeon zu konfigurieren.
 
-**/L20/** Alle Reaktionszeiten auf Benutzeraktionen müssen unter 3 Sekunden liegen (außer
-
-## Funktionen /F20/ und /F40/).
+**/L20/** Alle Reaktionszeiten auf Benutzeraktionen müssen unter 3 Sekunden liegen (außer Funktionen /F20/ und /F40/).
 
 
 ## 7. Qualitätsanforderungen
-
-```
-Produktqualität Sehr gut Gut Normal Nicht relevant
-Funktionalität
-Angemessenheit X
-Richtigkeit X
-Interoperabilität X
-Ordnungsmäßigkeit
-Sicherheit X
-Zuverlässigkeit
-Reife X
-Fehlertoleranz X
-Wiederherstellbarkeit X
-Benutzbarkeit
-Verständlichkeit X
-Erlernbarkeit X
-Bedienbarkeit X
-Effizienz
-Zeitverhalten X
-Verbrauchsverhalten X
-Änderbarkeit
-Analysierbarkeit X
-Modifizierbarkeit X
-Stabilität X
-Prüfbarkeit X
-Übertragbarkeit
-Anpassbarkeit X
-Installierbarkeit X
-Konformität X
-Austauschbarkeit X
-```
+![](http://i.clutchorkick.de/fb26aa7b1000eec999e385d9337a8ca3.png)
 ## 8. Benutzungsschnittstelle
 
 **/B10/** Bedienung des Produktes erfolgt über einen Internetbrowser
@@ -560,7 +529,7 @@ Charakterkonfiguration, die Spielumgebung mit seinem Raumsystem sowie die darin 
 Objekte und Rätsel.
 
 ## 12. Ergänzungen
-
+![](http://i.clutchorkick.de/6f00b6726ff33918829d3be57a4c4e8e.png)
 ```
 Abb. 2 Beziehung User - MUDs
 ```
@@ -573,7 +542,7 @@ beitreten und dort am Spiel teilnehmen.
 _Abb. 3 Geschäftsprozesse_ zeigt die Verbindung der einzelnen Geschäftsprozesse mit den jeweiligen
 Akteuren. Die Verbindungen zwischen den einzelnen Geschäftsprozessen wurden hierbei aus
 Gründen der Übersichtlichkeit vernachlässigt.
-
+![](http://i.clutchorkick.de/76a2173861ed3ada466b7a0c6291b48c.png)
 ```
 Abb. 3 Geschäftsprozesse
 ```
