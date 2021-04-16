@@ -12,18 +12,18 @@
 4. [Produktfunktionen](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#4-produktfunktionen)
    - 4.1 Muss-Funktionen
    - 4.2 Kann-Funktionen
-5. Produktdaten
-6. Produktleistungen
-7. Qualitätsanforderungen
-8. Benutzungsschnittstelle
-9. Nichtfunktionale Anforderungen
-1. Technische Produktumgebung
+5. [Produktdaten](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#5-produktdaten)
+6. [Produktleistungen](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#6-produktleistungen)
+7. [Qualitätsanforderungen](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#7-qualit%C3%A4tsanforderungen)
+8. [Benutzungsschnittstelle](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#8-benutzungsschnittstelle)
+9. [Nichtfunktionale Anforderungen](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#9-nichtfunktionale-anforderungen)
+1. [Technische Produktumgebung](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#10-technische-produktumgebung)
    - 10.1 Software
    - 10.2 Hardware
    - 10.3 Orgware
    - 10.4 Produkt-Schnittstellen
-11. Gliederung in Teilprodukte
-12. Ergänzungen
+11. [Gliederung in Teilprodukte](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#11-gliederung-in-teilprodukte)
+12. [Ergänzungen](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft#12-erg%C3%A4nzungen)
 
 
 ## 1. Zielbestimmung
