@@ -9,5 +9,8 @@
 * [Lastenheft](https://github.com/bm-games/BM-MUD/wiki/Lastenheft)
 * [Pflichtenheft](https://github.com/bm-games/BM-MUD/wiki/Pflichtenheft)
 
+### Design Informationen
+* [Designbeschreibung /tbd](https://github.com/bm-games/BM-MUD/wiki/Designbeschreibung)
+
 
 
