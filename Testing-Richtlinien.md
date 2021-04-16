@@ -45,7 +45,7 @@ Hiermit ist das Mergen in den master-Branch gemeint. Pull-Requests sollten von e
 
 
 ## Benennung und Dokumentation
-Tests werden automatisch dokumentiert, weswegen aussagekräftige Testnamen äußerst wichtig sind. Die Ergebnisse werden automatisch auf <tests.bm-games.net> veröffentlicht.
+Tests werden automatisch dokumentiert, weswegen aussagekräftige Testnamen äußerst wichtig sind. Die Ergebnisse werden automatisch auf <[tests.bm-games.net](tests.bm-games.net)> veröffentlicht.
 Ein Testname sollte sowohl die Ausgangsbedingung nennen ("Without a network connection"), als auch das erwartete Ergebnis ("my login should fail").
 
 
