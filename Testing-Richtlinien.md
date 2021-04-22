@@ -125,14 +125,20 @@ class MyTest : FunSpec({
 ### UI-/ Systemtests
 Hier wird aus der Perspektive des Endnutzers getestet, d. h. das Testframework simuliert diesen, indem es sich durch die Applikation klickt.
 Deshalb wird hier nur auf Clientseite getestet. Angular bietet hierzu den Testrunner Protractor, der die Tests in einem echten Browser ausführt.
-Die Tests an sich werden auch mit dem Framework Jasmine geschrieben, weshalb siedie gleiche Syntax wie die Angular-Integrationstests haben.
+Die Tests an sich werden auch mit dem Framework Jasmine geschrieben, weshalb sie die gleiche Syntax wie die Angular-Integrationstests haben.
 
-Es sind wo möglich die einzelnen vereinbarten Anforderungen aus dem Pflichtenheft zu testen, wobei diese im Test aus User-Sicht durchgegangen werden und jeweils der positive als auch der negative Ausgang getestet werden soll, falls dies sich anbietet.
+Es sind, wo möglich, die einzelnen vereinbarten Anforderungen aus dem Pflichtenheft zu testen, wobei diese im Test aus User-Sicht durchgegangen werden und jeweils der positive als auch der negative Ausgang getestet werden soll, falls dies sich anbietet.
 Die Testnamen sollten hier auch den jeweiligen Geschäftsprozess im Namen erwähnen.
 Beispiele für Tests von /F30/ (Login / Logout des Benutzers): 
 1. "/F30/ Login klappt mit richtigen Daten"
 2. "/F30/ Login schlägt fehl mit falschen Daten"
 3. "/F30/ Logout klappt"
+
+#### Leistungstests
+Diese Tests prüfen, ob bestimmte Funktionen der Anwendung auch unter Stress funktionstüchtig bleiben.
+Die Ausführung und Dokumentation erfolgt vorerst manuell, hierfür ist der Testbeauftragte verantwortlich.
+Diese Features sollen hier getestet werden:
+* Chatfunktion
 
 ## Abnahme
 Die Implementierung wird nach einzelnen Features, die in sogenannten User Stories festgehalten werden, aufgeteilt. 
