@@ -1,56 +1,163 @@
 # Testkonzept
-Allgemein gelten die Vorgaben und Standardrichtlinien der benutzten Frameworks.
-Auch dient die aus der Vorlesung bekannte Testhierarchie zur groben Orientierung bezüglich Form, Reihenfolge und Menge der Tests. Im Folgenden werden die einzelnen Stufen näher beschrieben. 
+
+## Allgemeines
+Das Ziel dieses Projektes ist, ein Softwareprodukt zu entwickeln, das nach Übergabe an den Kunden sowohl ausgeführt als auch weiterentwickelt werden kann. 
+Um dies zu erleichtern und gleichzeitig auch die Sowftwarequalität zu gewährleisten, sollen umfangreiche Tests geschrieben werden. Dieses Dokument soll dazu Orientierung geben.
+
+Alle Tests können vom Entwickler jederzeit in der Entwicklungsumgebung (IntelliJ, optional mit Plugin "kotest") oder mit dem jeweiligen Buildtool ausgeführt werden. Außerdem werden sie bei einer Pull Request und einem Push auf den Branch master in der CI-Umgebung (Github Actions) ausgeführt.
+Die Tests des Servers befinden sich in einem eigenen Test-Ordner (server/src/**test**/), wobei das Package das gleiche wie das des Testlings ist.
+Auf dem Client dagegen sind diese im gleichen Ordner wie die jeweilige zu testende Klasse, wobei die Testklasse den gleichen Namen mit der Dateiendung `.spec.ts` statt nur `.ts` hat. UI- und Systemtests befinden sich im Ordner client/e2e/src/.
+
+
+## Testaufbau
+Tests werden automatisch dokumentiert, weswegen aussagekräftige Testnamen äußerst wichtig sind. Die Ergebnisse werden automatisch auf [tests.bm-games.net](https://tests.bm-games.net/) veröffentlicht.
+Der Name sollte auf Englisch formuliert werden und sowohl die Ausgangsbedingung nennen ("Without a network connection"), als auch das erwartete Ergebnis ("my login should fail").
+
+Im Test an sich werden mittels Assert-Statements das Ergebnis des getesteten Codes gegen ein erwartetes Ergebnis geprüft werden. Ein Beispiel ist im Abschnitt Unit Tests aufgeführt.
+Die zu testende Funktionalität sollte sowohl nach Erfolg ("Login klappt"), als auch nach Misserfolg ("Falsches Passwort", "User existiert nicht") getestet werden. Dies ist gerade für UI- und System-Tests zu beachten.
+Tests an sich sollten immer nur eine Funktionalität überprüfen, das heißt mehrfache Assert-Statements *sollten* vermieden werden. 
+Stattdessen können in einer Test-Klasse mehrere Tests hinzugefügt werden, die die unterschiedlichen Funktionalitäten prüfen.
+
+
+## Testarten
+Die aus der Vorlesung bekannte Testhierarchie dient zur groben Orientierung bezüglich Form, Reihenfolge und Menge der Tests. Im Folgenden werden die einzelnen Stufen und ihre konkrete Anwendung näher beschrieben. 
 
 ![Quelle: <https://convincingbits.files.wordpress.com/2019/11/test_pyramid.png?w=300&h=265>](https://convincingbits.files.wordpress.com/2019/11/test_pyramid.png?w=300&h=265)
 
-
 ### Unit Tests
-Jeder Entwickler sollte zu seinem Code Unit Tests schreiben, wobei die Methodik (Test first od. Test last) ihm selbst überlassen ist. Jedoch sind die Kriterien der [Abnahme](#abnahme) einzuhalten.
-Unit Tests werden mit dem unter dem Abschnitt [Technisches](#technisches) genannten Framework geschrieben, wobei der angegebene Stil eingehalten werden *sollte*. 
-Dabei wird zuerst der Name des Tests als alleinständig gut verständlicher String auf Englisch angegeben und danach die eigentliche Testmethode definiert. 
-Mehrere Tests können in einer Klasse gebündelt werden, wobei die gewohnten [Listener](https://kotest.io/docs/framework/listeners.html) von JUnit (beforeClass, afterClass, usw.) genutzt werden können, um Testdaten oder Testhelfer zu initialisieren.
-Wo möglich ist hier auch [Data Driven Testing](https://kotest.io/docs/framework/data-driven-testing.html) einzusetzen, um unnötigen Code zu vermeiden und Tests übersichtlich zu gestalten.
+Unit Tests sind sogenannte White Box Tests, das heißt das "Innere" des getesteten Codes ist bekannt und wird gezielt getestet. Deshalb ist auch jeder Entwickler für Unit Tests seines eigenen Codes verantwortlich. 
+Es sollen möglichst alle nichttriviale Methoden und Funktionalitäten jeder Klasse getestet werden.
+Eine Orientierung für die Menge der Tests bietet die Code Coverage (siehe Abnahme).
 
-Für Angular ist das standardmäßige enthaltene Testframework zu benutzen.
+#### Kotlin
+In Kotlin werden die Tests mit dem Framework Kotest geschrieben. Dabei können auch die aus JUnit bekannten Listener (z.B. beforeEach, beforeTest) verwendet werden.
+Ein Beispiel für einen Test mit Listener könnte so aussehen:
+```kotlin
+class MyTests : FunSpec({
+    beforeTest {
+      println("Starting a test $it")
+    }
+    afterTest { (test, result) ->
+      println("Finished spec with result $result")
+    }
+    test("String length should return the length of the string") {
+        "sammy".length shouldBe 5
+        "".length shouldBe 0
+    }
+})
+```
+In einer Testklasse können auch mehrere Tests geschrieben werden.
+
+#### Angular
+Angular bringt den Testrunner Karma mit, der die mit dem Framework Jasmine geschriebenen Tests ohne echten Browser ausführt. 
+Dadurch wird die Performance verbessert.
+Die Syntax sieht wie folgt aus:
+```typescript
+
+describe('AppComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        RouterTestingModule
+      ],
+      declarations: [
+        AppComponent
+      ],
+    }).compileComponents();
+  });
+
+  it(`should have as title 'client'`, () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    expect(app.title).toEqual('client');
+  });
+
+});
+```
+Auch hier sind sowohl Listener (z. B. beforeEach), als auch mehrfache Tests pro Klasse möglich.
 
 
 ### Integrationstests
-Bei der Integration von einzelnen Modulen sollte die erfolgreiche Zusammenarbeit derselben getestet werden. Verantwortlich dafür sind die integrierenden Entwickler, die aber auch von den Entwicklern der einzelnen Untermodule unterstützt werden sollten. Für Tests des Servers "von außen" steht die [Ktor-Integration](https://kotest.io/docs/extensions/ktor.html) von Kotest zur Verfügung, die das Simulieren von Client-Anfragen erlaubt.
+Bei der Integration von einzelnen Komponenten (Units) wird die erfolgreiche Zusammenarbeit derselben getestet. Dabei ist das Innere der Testlinge unbekannt (Black Box Test). Es wird nur die äußere Schnittstelle derselben getestet.
+Verantwortlich dafür sind die integrierenden Entwickler, die aber auch von den Entwicklern der einzelnen Untermodule unterstützt werden sollten. Für Tests des Servers "von außen" steht die Ktor-Integration von Kotest zur Verfügung, die das Simulieren von Client-Anfragen erlaubt und so Komponenten des Servers "von außen" getestet werden:
+```kotlin
+class ApplicationTest : FunSpec({
+    test("Root url should display 'Hello World'" ){
+        withTestApplication({ configureRouting() }) {
+            handleRequest(HttpMethod.Get, "/").apply {
+                response shouldHaveStatus HttpStatusCode.OK
+                response shouldHaveContent "Hello World!"
+            }
+        }
+    }
+})
+```
+
+#### Mocks
+Oft müssen bei Integrationstests bestimmte Komponenten gemockt werden (z.B. Datenbankanbindung). 
+Dazu steht auf der Serverseite das Framework mockk zur Verfügung. 
+Oft ist es notwendig, für jede Methode den Mock zurückzusetzen, wofür die bereits beschriebenen Listener genutzt werden.
+```kotlin
+class MyTest : FunSpec({
+
+    val repository = mockk<MyRepository>()
+    val target = MyService(repository)
+
+    test("Saves to repository") {
+        every { repository.save(any()) } just Runs
+        target.save(MyDataClass("a"))
+        verify(exactly = 1) { repository.save(MyDataClass("a")) }
+    }
+
+    test("Saves to repository as well") {
+        every { repository.save(any()) } just Runs
+        target.save(MyDataClass("a"))
+        verify(exactly = 1) { repository.save(MyDataClass("a")) }
+    }
+
+    afterTest {
+        clearMocks(repository)  // <---- Reset Mock after each test
+    }
+})
+```
 
 
 ### UI-/ Systemtests
-Hier wird meist aus der Perspektive des Endnutzers getestet, d. h. der Test simuliert diesen und interagiert so mit dem System.
-Es sind die einzelnen vereinbarten Anforderungen zu testen, wobei diese im Test aus User-Sicht durchgegangen werden. 
-Angular bietet für UI-Tests ein eigenes E2E-Testtool an, das zu benutzen ist.
-Wie bei den Integrationstests sind hierfür alle beteiligten Entwickler verantwortlich.
+Hier wird aus der Perspektive des Endnutzers getestet, d. h. das Testframework simuliert diesen, indem es sich durch die Applikation klickt.
+Deshalb wird hier nur auf Clientseite getestet. Angular bietet hierzu den Testrunner Protractor, der die Tests in einem echten Browser ausführt.
+Die Tests an sich werden auch mit dem Framework Jasmine geschrieben, weshalb siedie gleiche Syntax wie die Angular-Integrationstests haben.
 
-
-## Was / Wie wird getestet?
-Die zu testende Funktionalität sollte sowohl nach Erfolg ("Login klappt"), als auch nach Misserfolg ("Falsches Passwort", "User existiert nicht") getestet werden. 
-Dies ist gerade für UI- und E2E-Tests sehr wichtig.
-Tests an sich sollten immer nur eine Funktionalität überprüfen, das heißt mehrfache Assert-Statements sollten vermieden werden. Stattdessen können in einer Test-Klasse mehrere Tests hinzugefügt werden, die die unterschiedlichen Funktionalitäten prüfen.
-
-
-## Testdaten und -helfer
-Generell sollte der eigentliche Code so modular wie möglich gehalten werden, um aufwändige Testhelfer zu vermeiden.
-Die Testdaten sollten den konkreten Anforderungen oder den User Stories (siehe Aufgabenblatt 6) entnommen werden. 
-Falls dies nicht möglich oder passend ist, kann es sich anbieten, bei Unit oder Integrationstests mittels [Data Driven Testing](https://kotest.io/docs/framework/data-driven-testing.html) oder [Property Testing](https://kotest.io/docs/proptest/property-based-testing.html) eine (zufällige) Menge an Testdaten und -ergebnissen anzugeben bzw. diese zu generieren, anstatt nur einzelne Fälle zu testen.
-
+Es sind wo möglich die einzelnen vereinbarten Anforderungen aus dem Pflichtenheft zu testen, wobei diese im Test aus User-Sicht durchgegangen werden und jeweils der positive als auch der negative Ausgang getestet werden soll, falls dies sich anbietet.
+Die Testnamen sollten hier auch den jeweiligen Geschäftsprozess im Namen erwähnen.
+Beispiele für Tests von /F30/ (Login / Logout des Benutzers): 
+1. "/F30/ Login klappt mit richtigen Daten"
+2. "/F30/ Login schlägt fehl mit falschen Daten"
+3. "/F30/ Logout klappt"
 
 ## Abnahme
-Hiermit ist das Mergen in den master-Branch gemeint. Pull-Requests sollten von einem unabhängigen Entwickler überprüft und akzeptiert werden, wenn
-1. alle Tests erfolgreich durchlaufen (wird automatisch von der CI-Umgebung überprüft) und
-2. die Code Coverage über 75% ist. Diese Zahl gibt auch eine Orientierung bezüglich der gewünschten Menge der Tests.
+Die Implementierung wird nach einzelnen Features, die in sogenannten User Stories festgehalten werden, aufgeteilt. 
+Jedes Feature sollte auf einem eigenen Branch implementiert werden, welcher dann per Pull Request in die Abnahme gegeben werden kann.
+Hier laufen dann automatisch alle Tests durch und es wird die sogenannte Code Coverage mit dem Tool Codecov erzeugt, die angibt, welcher Anteil des Codes von Tests abgedeckt ist.
+Falls sowohl alle Tests durchgelaufen sind, als auch die Code Coverage mindestens 75% beträgt, kann der neue branch nach einem Codereview vom Team oder einem unbeteiligten Entwickler auf master gemergt werden.
+Falls die gewählte Coverage nicht umsetzbar oder zu niedrig ist, kann dies in den nächsten Wochen noch angepasst werden, jedoch bietet dieser Wert erstmal eine gute Balance zwischen Qualität und Machbarkeit.
 
+## Ausführen der Tests
+```
+//Client
+cd client
+npm test 
+npm e2e //UI-/ Systemtests ausführen
 
-## Benennung und Dokumentation
-Tests werden automatisch dokumentiert, weswegen aussagekräftige Testnamen äußerst wichtig sind. Die Ergebnisse werden automatisch auf <[tests.bm-games.net](https://tests.bm-games.net/)> veröffentlicht.
-Ein Testname sollte sowohl die Ausgangsbedingung nennen ("Without a network connection"), als auch das erwartete Ergebnis ("my login should fail").
+//Server
+cd server
+gradlew :test
+```
 
-
-## Technisches
-* **Framework:** [Kotest](https://kotest.io/docs/framework/framework.html). Für IntelliJ gibt es zusätzlich ein Plugin mit dem gleichen Namen.
-* **Style:** [Fun Spec](https://kotest.io/docs/framework/testing-styles.html#fun-spec) <!--oder [String Spec](https://kotest.io/docs/framework/testing-styles.html#string-spec)-->
-* **[Angular](https://angular.io/guide/testing>)**
-* **Kotlin/Kotest-spezifische Guides:** [Parameterized tests with Kotest](https://kotlintesting.com/kotest-parameterized/#), [Data Driven Testing with Kotest](https://proandroiddev.com/data-driven-testing-with-kotlintest-a07ac60e70fc)
+## Technologien und Weiterführende Links
+* **Kotlin**
+  * Kotest: [https://kotest.io/docs/framework/framework.html](https://kotest.io/docs/framework/framework.html)
+  * Assertions: [https://kotest.io/docs/assertions/core-matchers.html](https://kotest.io/docs/assertions/core-matchers.html)
+  * Ktor-Assertions: [https://kotest.io/docs/extensions/ktor.html](https://kotest.io/docs/extensions/ktor.html)
+  * mockk: [https://mockk.io/](https://mockk.io/)
+* **Angular:** [https://angular.io/guide/testing](https://angular.io/guide/testing)
+* Codecov: Analysiert Code Coverage
