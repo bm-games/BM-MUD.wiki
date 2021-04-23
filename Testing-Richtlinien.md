@@ -13,7 +13,7 @@ Auf dem Client dagegen sind diese im gleichen Ordner wie die jeweilige zu testen
 Tests werden automatisch dokumentiert, weswegen aussagekräftige Testnamen äußerst wichtig sind. Die Ergebnisse werden automatisch auf [tests.bm-games.net](https://tests.bm-games.net/) veröffentlicht.
 Der Name sollte auf Englisch formuliert werden und sowohl die Ausgangsbedingung nennen ("Without a network connection"), als auch das erwartete Ergebnis ("my login should fail").
 
-Im Test an sich werden mittels Assert-Statements das Ergebnis des getesteten Codes gegen ein erwartetes Ergebnis geprüft werden. Ein Beispiel ist im Abschnitt Unit Tests aufgeführt.
+Im Test an sich wird mit Assert-Statements das Ergebnis des getesteten Codes gegen ein erwartetes Ergebnis geprüft. Ein Beispiel ist im Abschnitt Unit Tests aufgeführt.
 Die zu testende Funktionalität sollte sowohl nach Erfolg ("Login klappt"), als auch nach Misserfolg ("Falsches Passwort", "User existiert nicht") getestet werden. Dies ist gerade für UI- und System-Tests zu beachten.
 Tests an sich sollten immer nur eine Funktionalität überprüfen, das heißt mehrfache Assert-Statements *sollten* vermieden werden. 
 Stattdessen können in einer Test-Klasse mehrere Tests hinzugefügt werden, die die unterschiedlichen Funktionalitäten prüfen.
