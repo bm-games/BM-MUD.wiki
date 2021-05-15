@@ -1,1 +1,1 @@
-Aktuell noch hier zu finden: [https://bm-games.net/data/06/Designbeschreibung_v1.0.pdf](https://bm-games.net/data/06/Designbeschreibung_v1.0.pdf)
+Aktuell noch hier zu finden: [https://bm-games.net/data/09/Designbeschreibung_v1.4.pdf)
